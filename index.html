@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Busman’s Honeymoon — Dorothy L. Sayers</title>
+  <style>
+    @font-face {
+      font-family: "Archivo Black";
+      src: url("fonts/ArchivoBlack.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Archivo";
+      src: url("fonts/Archivo-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #fffff;
+      color: #d7d9cc;
+      font-family: "Archivo", "Liberation Sans", Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 20px;
+    }
+
+   
+    .cover {
+      position: relative;
+      width: min(100%, 440px);
+      height: 714px;
+      min-height: 700px;
+      background: #7dd310;
+      overflow: hidden;
+      container-type: size;
+      box-shadow: 0 8px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 440px) {
+      .cover {
+        width: 100%;
+        height: 700px;
+      }
+    }
+
+    .penguin {
+      position: absolute;
+      z-index: 3;
+      left: 4.2%;
+      top: 1.7%;
+      width: 9.2%;
+      aspect-ratio: 4 / 5;
+    }
+
+    .p-body {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      top: 6%;
+      bottom: 12%;
+      background: #111;
+      border-radius: 50% 50% 46% 46%;
+    }
+
+    .p-belly {
+      position: absolute;
+      left: 32%;
+      right: 32%;
+      top: 40%;
+      bottom: 18%;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .p-eye {
+      position: absolute;
+      top: 26%;
+      width: 11%;
+      aspect-ratio: 1;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .p-eye::after {
+      content: "";
+      position: absolute;
+      width: 46%;
+      height: 46%;
+      left: 30%;
+      top: 28%;
+      background: #111;
+      border-radius: 50%;
+    }
+
+    .p-eye.l { left: 26%; }
+    .p-eye.r { right: 26%; }
+
+    .p-beak {
+      position: absolute;
+      left: 39%;
+      top: 38%;
+      width: 22%;
+      height: 9%;
+      background: #f0a31a;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .p-foot {
+      position: absolute;
+      bottom: 5%;
+      width: 30%;
+      height: 9%;
+      background: #f0a31a;
+      border-radius: 50%;
+    }
+
+    .p-foot.l { left: 10%; }
+    .p-foot.r { right: 10%; }
+
+    .series,
+    .price {
+      position: absolute;
+      z-index: 3;
+      top: 3.6%;
+      margin: 0;
+      color: #111;
+      font-weight: 700;
+      font-size: 3.55cqw;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+
+    .series {
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .price { right: 5.2%; }
+
+    h1 {
+      position: absolute;
+      z-index: 3;
+      left: 3.4%;
+      right: 2%;
+      top: 14.2%;
+      margin: 0;
+      color: #111;
+      font-family: "Archivo Black", Impact, "Arial Black", sans-serif;
+      font-weight: 400;
+      font-size: 7.45cqw;
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+      white-space: nowrap;
+    }
+
+    .rule {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      top: 22%;
+      height: 0.38%;
+      background: #111;
+    }
+
+    .byline {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      top: 22.4%;
+      height: 6%;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 5.35cqw;
+      letter-spacing: 0.012em;
+    }
+
+    .field {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 28.4%;
+      bottom: 0;
+      background: #000;
+    }
+
+    .rail,
+    .shaft {
+      position: absolute;
+      z-index: 1;
+      background: #7dd310;
+    }
+
+    .rail {
+      left: 0;
+      top: 28.4%;
+      width: 2.4%;
+      height: 33.15%;
+    }
+
+    .shaft {
+      left: 43.57%;
+      top: 28.4%;
+      width: 30.53%;
+      height: 16.85%;
+    }
+
+    .step {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      animation: wave 2.6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * -0.16s);
+    }
+
+    .step span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: #7dd310;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: translateX(-4.6%); }
+      50% { transform: translateX(4.6%); }
+    }
+
+    .man {
+      position: absolute;
+      z-index: 2;
+      display: block;
+      left: 61%;
+      top: 85.4%;
+      width: 27%;
+      height: auto;
+      aspect-ratio: 220 / 168;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body>
+  <article class="cover">
+    <div class="penguin" aria-hidden="true">
+      <span class="p-body"></span>
+      <span class="p-belly"></span>
+      <span class="p-eye l"></span>
+      <span class="p-eye r"></span>
+      <span class="p-beak"></span>
+      <span class="p-foot l"></span>
+      <span class="p-foot r"></span>
+    </div>
+    <p class="series">Penguin Crime</p>
+    <p class="price">5/-</p>
+    <h1>Busman’s honeymoon</h1>
+    <div class="rule"></div>
+    <p class="byline">Dorothy L. Sayers</p>
+
+    <div class="field"></div>
+    <div class="rail"></div>
+    <div class="shaft"></div>
+
+    <div class="step" style="--i:0; top:46.21%; height:2.01%"><span style="left:43.57%; width:30.53%"></span></div>
+    <div class="step" style="--i:1; top:49.00%; height:2.23%"><span style="left:40.67%; width:30.34%"></span></div>
+    <div class="step" style="--i:2; top:52.06%; height:2.12%"><span style="left:36.87%; width:30.53%"></span></div>
+    <div class="step" style="--i:3; top:55.13%; height:2.18%"><span style="left:33.42%; width:30.53%"></span></div>
+    <div class="step" style="--i:4; top:58.43%; height:1.95%"><span style="left:30.53%; width:30.34%"></span></div>
+    <div class="step" style="--i:5; top:61.55%; height:2.23%"><span style="left:27.08%; width:30.34%"></span></div>
+    <div class="step" style="--i:6; top:64.56%; height:2.46%"><span style="left:29.62%; width:30.53%"></span></div>
+    <div class="step" style="--i:7; top:67.86%; height:2.51%"><span style="left:32.52%; width:30.25%"></span></div>
+    <div class="step" style="--i:8; top:71.26%; height:2.40%"><span style="left:36.32%; width:30.43%"></span></div>
+    <div class="step" style="--i:9; top:74.72%; height:2.23%"><span style="left:40.85%; width:30.34%"></span></div>
+    <div class="step" style="--i:10; top:77.85%; height:2.57%"><span style="left:46.01%; width:30.34%"></span></div>
+    <div class="step" style="--i:11; top:81.75%; height:2.40%"><span style="left:48.64%; width:30.34%"></span></div>
+    <div class="step" style="--i:12; top:85.38%; height:2.29%"><span style="left:52.72%; width:30.25%"></span></div>
+
+    <svg class="man" viewBox="0 0 220 168" aria-hidden="true">
+      <g fill="#fff">
+        <circle cx="40" cy="102" r="23"/>
+        <polygon points="54,90 142,42 162,72 74,120"/>
+        <polygon points="118,56 188,12 206,36 136,80"/>
+        <polygon points="112,78 206,108 194,132 102,102"/>
+        <polygon points="50,116 76,106 104,160 76,166"/>
+      </g>
+    </svg>
+  </article>
+</body>
+</html>
